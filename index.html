@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guildmas Village — a gingerbread village</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, serif; background:#0b1e2e; color:#fff3d6; min-height:100vh; overflow-x:hidden; }
+  .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+  .flake { position:absolute; top:-10px; background:#fff; border-radius:50%; opacity:.9; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translateY(105vh); } }
+  header { text-align:center; padding:48px 20px 10px; position:relative; z-index:2; }
+  h1 { font-size:clamp(2rem,6vw,3.5rem); margin:0; letter-spacing:.02em; }
+  p.sub { color:#f7c873; font-style:italic; font-size:1.1rem; }
+  .village { display:flex; flex-wrap:wrap; gap:24px; justify-content:center; padding:30px 20px 20px; position:relative; z-index:2; }
+  .house { width:220px; background:#7a3b1e; border:4px solid #fff3d6; border-radius:12px 12px 8px 8px; padding:18px 14px 14px; text-align:center; cursor:pointer; position:relative; box-shadow:0 10px 30px rgba(0,0,0,.4); transition:transform .2s; }
+  .house:hover { transform:translateY(-4px); }
+  .house::before { content:""; position:absolute; top:-28px; left:-6px; right:-6px; height:32px; background:#fff3d6; clip-path:polygon(0 100%, 50% 0, 100% 100%); }
+  .house .emoji { font-size:3rem; }
+  .house h2 { margin:10px 0 4px; font-size:1.25rem; }
+  .house p { margin:0; color:#ffe9b0; font-size:.95rem; }
+  .lights { font-size:1.3rem; letter-spacing:.2em; margin-top:10px; }
+  .house.lit .lights { animation:twinkle 1s infinite alternate; }
+  @keyframes twinkle { from { opacity:.4; } to { opacity:1; } }
+  .house.lit { background:#8a4a24; box-shadow:0 0 30px rgba(255,200,100,.45); }
+  .controls { text-align:center; padding:10px 20px 40px; position:relative; z-index:2; }
+  button { background:#c0392b; color:#fff; border:2px solid #fff3d6; border-radius:999px; padding:12px 22px; font-size:1rem; cursor:pointer; margin:6px; }
+  button:hover { background:#e74c3c; }
+  footer { text-align:center; padding:0 20px 40px; color:#bcd6e6; position:relative; z-index:2; }
+  .candy { font-size:2rem; text-align:center; }
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<header>
+  <div class="candy">🍬 🎄 🍭</div>
+  <h1>Guildmas Village</h1>
+  <p class="sub">A gingerbread village, built for the 12 Days of Guildmas</p>
+  <p>Click a house to light it up. Houses, candy and snow are all welcome here.</p>
+</header>
+
+<main class="village">
+  <div class="house lit" onclick="this.classList.toggle('lit')">
+    <div class="emoji">🏠</div><h2>Cocoa Cottage</h2><p>Hot chocolate, always on.</p><div class="lights">✦ ✦ ✦</div>
+  </div>
+  <div class="house" onclick="this.classList.toggle('lit')">
+    <div class="emoji">🎄</div><h2>Treehouse Bakery</h2><p>Gingerbread, fresh from the oven.</p><div class="lights">✦ ✦ ✦</div>
+  </div>
+  <div class="house" onclick="this.classList.toggle('lit')">
+    <div class="emoji">⛄</div><h2>Snowman Station</h2><p>Carrots, coal, and good cheer.</p><div class="lights">✦ ✦ ✦</div>
+  </div>
+  <div class="house lit" onclick="this.classList.toggle('lit')">
+    <div class="emoji">🚂</div><h2>Droid Express</h2><p>All aboard — next stop, the finale.</p><div class="lights">✦ ✦ ✦</div>
+  </div>
+</main>
+
+<div class="controls">
+  <button onclick="snowBurst()">❄ Let it snow</button>
+  <button onclick="lightAll()">💡 Light them all</button>
+</div>
+
+<footer>Built for Factory Guildmas · Dec 1–12 · #Guildmas @FactoryDevs</footer>
+
+<script>
+  const snow = document.getElementById('snow');
+  function flake() {
+    const f = document.createElement('div');
+    f.className = 'flake';
+    const s = 3 + Math.random() * 6;
+    f.style.width = s + 'px'; f.style.height = s + 'px';
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.animationDuration = (6 + Math.random() * 8) + 's';
+    snow.appendChild(f);
+    setTimeout(() => f.remove(), 15000);
+  }
+  for (let i = 0; i < 40; i++) setTimeout(flake, i * 200);
+  setInterval(flake, 400);
+  function snowBurst() { for (let i = 0; i < 40; i++) setTimeout(flake, i * 20); }
+  function lightAll() { document.querySelectorAll('.house').forEach(h => h.classList.add('lit')); }
+</script>
+</body>
+</html>
