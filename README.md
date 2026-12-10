@@ -4,6 +4,10 @@ A tiny gingerbread village built for Factory's **12 Days of Guildmas** (Dec 1–
 
 Open `index.html` in a browser — no build step needed. Snow falls, the lights twinkle, and you can click the houses to light them up.
 
+## Preview
+
+![Guildmas Village — a gingerbread village with lit houses, candy and falling snow](village.png)
+
 ## What this repo is for
 
 This one repo is designed to cover several Guildmas stops, one by one:
